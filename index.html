@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mini Platformer</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Platformer"><meta name="theme-color" content="#2d6cc0">
 <meta name="claude:search" content="Petit jeu de plateforme 2D jouable au doigt, avec joystick et bouton saut. Il faut ramasser les pièces, éviter les pics et atteindre le drapeau.">
 <style>
@@ -250,6 +251,7 @@ function draw(){
  g.fillStyle='#fff';g.font='700 15px system-ui';g.textAlign='left';g.fillText(`🪙 ${coins.filter(c=>c.got).length}/${coins.length}  ⏱ ${time.toFixed(1)}s  💀 ${deaths}`,left+13,top+21);
  g.fillStyle='#0005';g.fillRect(left,top+38,220,4);g.fillStyle='#3ddc84';g.fillRect(left,top+38,220*Math.max(0,Math.min(1,p.x/goal.x)),4);
 }
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 reset();
 window.claude?.hot?.snapshot(()=>({v:2,coins,dead,cp,time,deaths,kills}));
 function start(d){if(d&&d.v===2){({coins,dead,cp,time,deaths,kills}=d);respawn()}
